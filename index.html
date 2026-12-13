@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172446">
+  <title>招募 · 星塔旅人</title>
+  <link rel="icon" type="image/webp" href="assets/icons/item_502.webp">
+
+  <link rel="preload" href="core.d3b2cb2658.js" as="script" fetchpriority="high">
+  <link rel="stylesheet" href="core.7541728d7f.css">
+  <script>globalThis.WEB_BUNDLES={"presentation":["presentation.dbd8eff30b.css","presentation.873743b816.js"],"files":{"records.css":"records.19025735d7.css","records.js":"records.f791a9a09c.js","item-details-data.js":"item-details-data.6e0a608a81.js","trial-poses.js":"trial-poses.ad63e97e01.js","disc-surface.js":"disc-surface.b92037408b.js","disc-scenes.js":"disc-scenes.8a5d43a5ca.js"}};</script>
+  <script>globalThis.WEB_CONFIG={"disableCutscene":true,"lazyFigure":true,"backdropWidths":{"agency_daylight":2400,"beach_daylight":2540,"chitose_pavilion_daylight":2540,"city_street_daylight":2400,"city_street_night":2400,"field_town_daylight":2400,"flatlands_floralsea_daylight":2540,"flavio_city_street":2400,"forest_night_2_a":2400,"guard_outside_daylight":2400,"phoenix_street":2400,"posthouse":2400,"ruin_travellers_home_dorm":2400,"tanikaze_outside":2540,"tower_inside_arcade":2540,"tower_intel":2400,"traveller_camp_a_daylight":2400,"travellers_home_office_dusk":2540,"ttc_harbour_house":2400,"ttc_parkbase_daylight":2400,"uniseed_corridor":2400,"ward_inside_daylight":2400,"wog_academy_office":2400,"wog_office":2400}};</script>
+  <script defer fetchpriority="high" src="core.d3b2cb2658.js"></script>
+
+  <style>
+    #updateNotice:not([hidden]){position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(22,38,72,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    #updateNotice[hidden]{display:none}
+    #updateNotice .landscape-action{display:inline-block;text-decoration:none}
+    #updateNotice .update-icon{width:56px;height:56px;margin:2px auto 12px;display:block;fill:none;stroke:#0bb8c4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:none;transform:none}
+
+    #noticeBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 60;
+      padding: 10px 16px;
+      box-sizing: border-box;
+      background: #fff3cd;
+      border-bottom: 1px solid #ffe69c;
+      color: #664d03;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    #noticeBar a {
+      color: #0d6efd;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    #noticeBar a:hover {
+      color: #0b5ed7;
+    }
+    main#home {
+      padding-top: 44px;
+      box-sizing: border-box;
+    }
+    :root {
+      --notice-bar-height: 44px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="noticeBar">
+  该抽卡模拟已停止更新，
+  <a href="https://xt.mihoyo.web.id/"
+     target="_blank"
+     rel="noopener noreferrer">点此</a>
+  前往新的抽卡模拟
+</div>
+
+<main id="home" aria-label="招募主页">
+  <div id="scene"></div><div class="edges"></div><div id="homeParticles" aria-hidden="true"></div>
+  <header><h1>招募</h1><div id="balances"></div><button id="audioSwitch" class="top-icon-btn" type="button" aria-label="声音设置" title="声音设置" aria-haspopup="true" aria-expanded="false" aria-controls="audioMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="audio-glyph"><path d="M9.6 16.7V6.6l9.6-2.1v10.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 6.5l11.6-2.5v3.1L8.6 9.6z" fill="currentColor"/><ellipse cx="7.1" cy="17.3" rx="3" ry="2.3" transform="rotate(-18 7.1 17.3)" fill="currentColor"/><ellipse cx="16.7" cy="15.2" rx="3" ry="2.3" transform="rotate(-18 16.7 15.2)" fill="currentColor"/></g><path class="audio-star" d="M4.6 4.4l.75 2.05L7.4 7.2l-2.05.75L4.6 10l-.75-2.05L1.8 7.2l2.05-.75z"/><path class="audio-slash-bg" d="M4.2 4.2l15.6 15.6"/><path class="audio-slash" d="M4.2 4.2l15.6 15.6"/></svg></button><button id="fullscreenSwitch" class="top-icon-btn" type="button" aria-label="全屏显示" title="全屏显示" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-enter" d="M4.5 9.5V5.7a1.2 1.2 0 0 1 1.2-1.2h3.8M19.5 9.5V5.7a1.2 1.2 0 0 0-1.2-1.2h-3.8M4.5 14.5v3.8a1.2 1.2 0 0 0 1.2 1.2h3.8M19.5 14.5v3.8a1.2 1.2 0 0 1-1.2 1.2h-3.8"/><path class="fs-exit" d="M9.2 4.5v3.5a1.2 1.2 0 0 1-1.2 1.2H4.5M14.8 4.5v3.5a1.2 1.2 0 0 0 1.2 1.2h3.5M9.2 19.5V16a1.2 1.2 0 0 0-1.2-1.2H4.5M14.8 19.5V16a1.2 1.2 0 0 1 1.2-1.2h3.5"/></svg></button></header>
+  <nav id="pools" aria-label="卡池列表"></nav>
+  <section id="identity" aria-label="当前卡池"><img id="logo" alt=""><h2 id="poolName"></h2><p id="dates"></p></section>
+  <div id="coverInfo"></div>
+  <div id="featured"></div>
+  <div id="guarantees"><button id="pity"></button></div>
+  <footer>
+    <div class="tools"><button id="detailBtn">卡池详情</button><button id="historyBtn">保底详情</button><button id="recordsBtn">全局记录</button></div>
+    <div class="actions"><button class="pull" data-draw="1"><strong>招募一次</strong><span></span></button><button class="pull ten" data-draw="10"><strong>招募十次</strong><span></span></button></div>
+  </footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="window"><div class="window-head"><h2 id="panelTitle"></h2><button id="closePanel" aria-label="关闭"></button></div><nav id="panelSwitch"></nav><section id="panelBody"></section><div id="panelFoot"></div></div></dialog>
+<dialog id="itemDetail" aria-labelledby="sampleName"></dialog>
+<section id="theater" hidden aria-label="招募演出">
+  <video id="movie" playsinline preload="none" disablepictureinpicture></video>
+  <button id="screenAction" aria-label="继续"></button><span id="gesture" hidden>滑动开启</span>
+  <div id="reveal" hidden></div><div id="summary" hidden></div>
+  <button id="skip" aria-label="跳过"></button>
+</section>
+<section id="records" hidden aria-label="全局抽卡记录"></section>
+<div id="audioMenu" class="audio-menu" role="dialog" aria-label="声音设置" hidden>
+  <div class="audio-menu-head"><span class="audio-menu-dot" aria-hidden="true"></span><span>声音设置</span></div>
+  <button id="bgmToggle" class="audio-menu-row" type="button" role="switch" aria-checked="true">
+    <span class="audio-row-meta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 16.7V6.6l9.6-2.1v10.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 6.5l11.6-2.5v3.1L8.6 9.6z" fill="currentColor"/><ellipse cx="7.1" cy="17.3" rx="2.9" ry="2.2" transform="rotate(-18 7.1 17.3)" fill="currentColor"/><ellipse cx="16.7" cy="15.2" rx="2.9" ry="2.2" transform="rotate(-18 16.7 15.2)" fill="currentColor"/></svg>
+      <span class="audio-row-text"><strong>背景音乐</strong></span>
+    </span>
+    <span class="audio-pill" aria-hidden="true"><i></i></span>
+  </button>
+  <button id="sfxToggle" class="audio-menu-row" type="button" role="switch" aria-checked="true">
+    <span class="audio-row-meta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3.6l4.7-4v13l-4.7-4H4.5z" fill="currentColor"/><path d="M16.2 8.7a4.8 4.8 0 0 1 0 6.6M18.9 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="audio-row-text"><strong>音效</strong></span>
+    </span>
+    <span class="audio-pill" aria-hidden="true"><i></i></span>
+  </button>
+</div>
+<div id="landscapeHint" role="dialog" aria-modal="true" aria-labelledby="landscapeHintTitle" hidden>
+  <div class="landscape-card">
+    <button id="closeLandscapeHint" class="landscape-close" type="button" aria-label="关闭提示" title="关闭">×</button>
+    <svg class="landscape-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="20" y="10" width="24" height="44" rx="5"/>
+      <line x1="28" y1="48" x2="36" y2="48"/>
+    </svg>
+    <h2 id="landscapeHintTitle">建议横屏使用</h2>
+    <p>当前为竖屏模式，旋转至横屏可获得更佳画面与操作体验。</p>
+    <button id="landscapeFullscreen" class="landscape-action" type="button" hidden>全屏横屏</button>
+  </div>
+</div>
+
+<div id="updateNotice" role="dialog" aria-modal="true" aria-labelledby="updateNoticeTitle" aria-describedby="updateNoticeDesc" hidden>
+  <div class="landscape-card">
+    <button id="closeUpdateNotice" class="landscape-close" type="button" aria-label="关闭提示" title="关闭">×</button>
+    <svg class="update-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="22"/>
+      <path d="M32 20v15"/>
+      <circle cx="32" cy="43.5" r="2.4" fill="#0bb8c4" stroke="none"/>
+    </svg>
+    <h2 id="updateNoticeTitle">该抽卡模拟已停止更新</h2>
+    <p id="updateNoticeDesc">请点击“继续”前往新的抽卡模拟。</p>
+    <a class="landscape-action" href="https://xt.mihoyo.web.id/" target="_blank" rel="noopener noreferrer">继续</a>
+  </div>
+</div>
+
+<p id="notice" role="status" hidden></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var PULL_SELECTOR = '[data-draw]';
+  var dlg = document.getElementById('updateNotice');
+  var closeBtn = document.getElementById('closeUpdateNotice');
+  var isOpen = false;
+  var lastFocused = null;
+
+  function openNotice() {
+    if (!dlg || isOpen) return;
+    isOpen = true;
+    lastFocused = document.activeElement;
+    dlg.hidden = false;
+    var link = dlg.querySelector('.landscape-action');
+    if (link && typeof link.focus === 'function') {
+      link.focus({ preventScroll: true });
+    }
+  }
+
+  function closeNotice() {
+    if (!dlg || !isOpen) return;
+    isOpen = false;
+    dlg.hidden = true;
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeNotice();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (isOpen && (e.key === 'Escape' || e.key === 'Esc')) {
+      closeNotice();
+    }
+  }, true);
+
+  function trap(e) {
+    var t = e.target;
+    if (!t || t.nodeType !== 1) t = t && t.parentElement;
+    if (!t || typeof t.closest !== 'function') return;
+
+    var btn = t.closest(PULL_SELECTOR);
+    if (!btn) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === 'function') {
+      e.stopImmediatePropagation();
+    }
+    openNotice();
+  }
+
+  ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'].forEach(function (type) {
+    window.addEventListener(type, trap, { capture: true, passive: false });
+  });
+})();
+</script>
+</body>
+</html>
