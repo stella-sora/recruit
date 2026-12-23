@@ -92,7 +92,7 @@ function rich(text, values = []) {
 const hiddenPools = new Set([1001]);
 const visiblePools = catalog.pools.filter(p => !hiddenPools.has(p.Id));
 const visibleStorageIds = new Set(visiblePools.map(p => String(p.StorageId)));
-let pool = byId.get(10161) || visiblePools[0] || catalog.pools[0];
+let pool = byId.get(10166) || visiblePools[0] || catalog.pools[0];
 let player = Recruitment.newState();
 let mode = "home", batch, index = 0, videoStage = "", requestNumber = 0, busy = false;
 const AUDIO_PREFS_KEY = "stella_audio_prefs";
